@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Claude Code Bible — Trust & Automate | The Definitive Guide to Anthropic's AI Terminal Agent</title>
+<meta name="description" content="The complete operator's manual for Claude Code. 312 pages. 47 production workflows. Trust your agent. Automate your stack. Ship 10× faster." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0A0A0A;
+  --bg-1: #111111;
+  --bg-2: #161616;
+  --surface: #1A1A1A;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.16);
+  --text: #F5F5F0;
+  --text-2: #B8B8B0;
+  --muted: #7A7A75;
+  --accent: #FF6B35;
+  --accent-warm: #FFA94D;
+  --accent-cool: #5EEAD4;
+  --success: #84CC16;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+/* === Grain texture overlay === */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: overlay;
+}
+
+/* === Containers === */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.container-narrow {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* === Nav === */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(10,10,10,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+.logo-mark {
+  width: 28px; height: 28px;
+  border: 1.5px solid var(--accent);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  background: var(--accent);
+  color: #0A0A0A;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(255,107,53,0.3);
+}
+@media (max-width: 768px) { .nav-links { display: none; } }
+
+/* === HERO === */
+.hero {
+  position: relative;
+  padding: 160px 0 120px;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(circle, rgba(255,107,53,0.15) 0%, transparent 60%);
+  pointer-events: none;
+  filter: blur(60px);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 80px; } }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(255,107,53,0.1);
+  border: 1px solid rgba(255,107,53,0.25);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent-warm);
+  font-weight: 500;
+  margin-bottom: 28px;
+}
+.pill-dot {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+h1 {
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+h1 em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-warm);
+}
+.hero-sub {
+  font-size: 20px;
+  color: var(--text-2);
+  line-height: 1.55;
+  margin-bottom: 36px;
+  max-width: 540px;
+}
+.hero-sub strong { color: var(--text); font-weight: 600; }
+.cta-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent);
+  color: #0A0A0A;
+  padding: 18px 28px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.4), 0 8px 32px rgba(255,107,53,0.25);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(0,0,0,0.4), 0 12px 40px rgba(255,107,53,0.4);
+}
+.btn-primary:active { transform: translateY(0); box-shadow: 0 2px 0 rgba(0,0,0,0.4), 0 4px 16px rgba(255,107,53,0.3); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-2);
+  border: 1px solid var(--border-strong);
+  transition: all 0.15s ease;
+}
+.btn-secondary:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
+
+.trust-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.stars-row { display: inline-flex; gap: 2px; color: var(--accent-warm); font-size: 16px; }
+.trust-text {
+  font-size: 14px;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+.trust-text strong { color: var(--text-2); font-weight: 500; }
+
+/* === 3D Book Hero === */
+.book-stage {
+  perspective: 2200px;
+  display: grid;
+  place-items: center;
+  height: 640px;
+  position: relative;
+}
+.book-stage::before {
+  content: '';
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+  height: 36px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.75) 0%, transparent 70%);
+  filter: blur(24px);
+  animation: shadow-pulse 6s ease-in-out infinite;
+}
+@keyframes shadow-pulse {
+  0%, 100% { opacity: 0.9; width: 340px; }
+  50% { opacity: 0.55; width: 300px; }
+}
+.book-glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(255,107,53,0.28) 0%, rgba(255,107,53,0.08) 30%, transparent 65%);
+  filter: blur(40px);
+  border-radius: 50%;
+  animation: glow-pulse 5s ease-in-out infinite;
+  z-index: 0;
+}
+@keyframes glow-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.particles span {
+  position: absolute;
+  width: 3px; height: 3px;
+  background: rgba(255,180,120,0.7);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(255,140,80,0.6);
+  animation: drift 12s linear infinite;
+}
+.particles span:nth-child(1) { left: 10%; top: 80%; animation-delay: 0s; animation-duration: 14s; }
+.particles span:nth-child(2) { left: 30%; top: 90%; animation-delay: -2s; animation-duration: 11s; }
+.particles span:nth-child(3) { left: 50%; top: 85%; animation-delay: -4s; animation-duration: 16s; width: 2px; height: 2px; }
+.particles span:nth-child(4) { left: 70%; top: 92%; animation-delay: -1s; animation-duration: 13s; }
+.particles span:nth-child(5) { left: 85%; top: 88%; animation-delay: -6s; animation-duration: 15s; }
+.particles span:nth-child(6) { left: 20%; top: 95%; animation-delay: -3s; animation-duration: 17s; width: 2px; height: 2px; }
+.particles span:nth-child(7) { left: 60%; top: 98%; animation-delay: -5s; animation-duration: 12s; }
+.particles span:nth-child(8) { left: 78%; top: 100%; animation-delay: -7s; animation-duration: 14s; width: 2px; height: 2px; }
+@keyframes drift {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(-380px) translateX(20px); opacity: 0; }
+}
+.book {
+  position: relative;
+  width: 340px;
+  height: 510px;
+  transform-style: preserve-3d;
+  transform: rotateY(-30deg) rotateX(6deg);
+  animation: float 7s ease-in-out infinite;
+  z-index: 2;
+}
+@keyframes float {
+  0%, 100% { transform: rotateY(-30deg) rotateX(6deg) translateY(0) translateZ(0); }
+  50% { transform: rotateY(-26deg) rotateX(3deg) translateY(-18px) translateZ(8px); }
+}
+.book-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 12px 12px 4px;
+}
+.book-front {
+  background:
+    radial-gradient(circle at 30% 0%, #1f1f1f 0%, #0a0a0a 70%),
+    #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.1);
+  transform: translateZ(22px);
+  padding: 44px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow:
+    inset 0 0 80px rgba(255,107,53,0.06),
+    inset 0 0 1px rgba(255,255,255,0.15),
+    0 40px 80px rgba(0,0,0,0.9);
+  overflow: hidden;
+}
+.book-front::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.06) 50%, transparent 70%),
+    radial-gradient(circle at 80% 20%, rgba(255,107,53,0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+.book-front::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 6px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.6), transparent);
+}
+.book-cover-top {
+  position: relative;
+  z-index: 2;
+}
+.book-cursor {
+  font-family: var(--mono);
+  color: var(--accent);
+  font-size: 13px;
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+.book-cursor::after {
+  content: '▊';
+  margin-left: 4px;
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.book-title {
+  font-family: var(--sans);
+  font-weight: 900;
+  font-size: 38px;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: #F5F5F0;
+  margin-bottom: 14px;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.05);
+}
+.book-subtitle {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--accent-warm);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.book-gloss {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 38%,
+    rgba(255,255,255,0.08) 50%,
+    transparent 62%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+  mix-blend-mode: screen;
+}
+.book-cover-bottom {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+.book-author {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.book-edition {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.book-spine {
+  position: absolute;
+  left: 0; top: 0;
+  width: 40px;
+  height: 100%;
+  background: linear-gradient(90deg, #0a0a0a, #1a1a1a, #0a0a0a);
+  border-right: 1px solid rgba(255,255,255,0.05);
+  transform: translateZ(20px) rotateY(-90deg);
+  transform-origin: left center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.book-spine span {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--text-2);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+}
+.book-back {
+  background: #0a0a0a;
+  transform: translateZ(-20px) rotateY(180deg);
+}
+.book-pages {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  right: 0;
+  width: 40px;
+  background: repeating-linear-gradient(90deg, #f5f5f0, #f5f5f0 1px, #d8d8d0 1px, #d8d8d0 2px);
+  transform: translateZ(0) rotateY(-90deg);
+  transform-origin: right center;
+}
+
+/* === SECTION GENERICS === */
+section { position: relative; }
+.section-pad { padding: 120px 0; }
+.section-pad-sm { padding: 80px 0; }
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: inline-block;
+}
+h2 {
+  font-size: clamp(32px, 4.5vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+h2 em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-warm);
+}
+h3 {
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.section-intro {
+  font-size: 19px;
+  color: var(--text-2);
+  max-width: 640px;
+  line-height: 1.55;
+}
+
+/* === SOCIAL PROOF BAR === */
+.proof-bar {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 32px 0;
+  background: var(--bg-1);
+}
+.proof-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.proof-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+.proof-logos {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--text-2);
+  opacity: 0.7;
+}
+.proof-logos span { transition: opacity 0.2s ease; }
+.proof-logos span:hover { opacity: 1; color: var(--text); }
+
+/* === PAIN POINTS === */
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 64px;
+}
+@media (max-width: 880px) { .pain-grid { grid-template-columns: 1fr; } }
+.pain-card {
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  position: relative;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.pain-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-4px);
+}
+.pain-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 20px;
+  letter-spacing: 0.1em;
+}
+.pain-card h3 { color: var(--text); margin-bottom: 12px; }
+.pain-card p { color: var(--text-2); font-size: 15px; line-height: 1.6; }
+
+/* === TERMINAL MOCKUP === */
+.terminal-wrap {
+  position: relative;
+  margin-top: 64px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #0d0d0d;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+}
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  background: linear-gradient(180deg, #1f1f1f, #181818);
+  border-bottom: 1px solid var(--border);
+}
+.terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot-r { background: #ff5f56; }
+.dot-y { background: #ffbd2e; }
+.dot-g { background: #27c93f; }
+.terminal-title {
+  margin-left: 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.terminal-body {
+  padding: 28px 32px;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d4d4d4;
+  background:
+    radial-gradient(ellipse at top, rgba(255,107,53,0.04), transparent 50%),
+    #0d0d0d;
+  min-height: 320px;
+}
+.t-prompt { color: var(--accent); }
+.t-user { color: #ffffff; }
+.t-comment { color: #6a6a6a; font-style: italic; }
+.t-string { color: var(--accent-warm); }
+.t-key { color: var(--accent-cool); }
+.t-success { color: var(--success); }
+.t-blink::after {
+  content: '▊';
+  margin-left: 2px;
+  animation: blink 1s steps(2) infinite;
+  color: var(--accent);
+}
+
+/* === WHAT YOU GET (BENEFITS) === */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 64px;
+}
+@media (max-width: 800px) { .benefits-grid { grid-template-columns: 1fr; } }
+.benefit {
+  background: var(--bg);
+  padding: 48px 40px;
+  position: relative;
+}
+.benefit-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255,107,53,0.15), rgba(255,107,53,0.05));
+  border: 1px solid rgba(255,107,53,0.25);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 24px;
+}
+.benefit h3 { font-size: 24px; }
+.benefit p { color: var(--text-2); font-size: 15px; line-height: 1.6; }
+.benefit-stat {
+  margin-top: 24px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent-warm);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* === Lifestyle section === */
+.lifestyle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 80px;
+  align-items: center;
+}
+@media (max-width: 880px) { .lifestyle-grid { grid-template-columns: 1fr; gap: 48px; } }
+.lifestyle-photo {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -20px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06);
+  transform: rotate(-0.6deg);
+}
+.lifestyle-photo img { width: 100%; display: block; }
+.format-list { list-style: none; margin-top: 32px; }
+.format-list li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 16px;
+  color: var(--text-2);
+}
+.format-list li:last-child { border-bottom: none; }
+.fmt-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255,107,53,0.12);
+  color: var(--accent-warm);
+  letter-spacing: 0.08em;
+  min-width: 64px;
+  text-align: center;
+}
+
+/* === Chapter intro with photo === */
+.chapters-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+@media (max-width: 880px) { .chapters-intro { grid-template-columns: 1fr; } }
+.chapter-photo {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06);
+  transform: rotate(0.5deg);
+}
+.chapter-photo img { width: 100%; display: block; }
+
+/* === Beauty shot === */
+.beauty-shot {
+  position: relative;
+  overflow: hidden;
+  margin: 40px 32px 0;
+  border-radius: 24px;
+  min-height: 540px;
+  display: grid;
+  place-items: center;
+}
+.beauty-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.beauty-shot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,10,0.5) 0%, rgba(10,10,10,0.1) 50%, rgba(10,10,10,0.85) 100%);
+}
+.beauty-overlay {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 32px;
+}
+.beauty-overlay h2 { color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,0.6); }
+
+/* === CHAPTER LIST === */
+.chapter-wrap {
+  margin-top: 64px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 800px) { .chapter-wrap { grid-template-columns: 1fr; } }
+.chapter {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 24px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+.chapter:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-2);
+}
+.chapter-num {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  flex-shrink: 0;
+  width: 44px;
+  padding-top: 2px;
+}
+.chapter-content h4 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+.chapter-content p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* === Promise grid === */
+.promise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 64px;
+}
+@media (max-width: 880px) { .promise-grid { grid-template-columns: 1fr; } }
+.promise {
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.promise:hover { border-color: var(--border-strong); transform: translateY(-4px); }
+.promise-num {
+  font-family: var(--mono);
+  font-size: 20px;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.promise p { color: var(--text-2); font-size: 16px; line-height: 1.6; }
+.promise strong { color: var(--text); font-weight: 600; }
+
+/* === TESTIMONIALS === */
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 64px;
+}
+@media (max-width: 880px) { .testimonial-grid { grid-template-columns: 1fr; } }
+.testimonial {
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.testimonial-stars {
+  color: var(--accent-warm);
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.testimonial-quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 24px;
+  flex: 1;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-weight: 700;
+  color: #0A0A0A;
+  font-size: 14px;
+}
+.avatar-1 { background: linear-gradient(135deg, #FF6B35, #FFA94D); }
+.avatar-2 { background: linear-gradient(135deg, #5EEAD4, #84CC16); }
+.avatar-3 { background: linear-gradient(135deg, #A78BFA, #FF6B35); }
+.testimonial-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+.testimonial-role {
+  font-size: 12px;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+/* === STATS BAND === */
+.stats-band {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-1);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+@media (max-width: 720px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+.stat {
+  background: var(--bg-1);
+  padding: 56px 32px;
+  text-align: center;
+}
+.stat-num {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.stat-num em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-warm);
+}
+.stat-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+/* === COMPARISON === */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 64px;
+}
+@media (max-width: 800px) { .compare { grid-template-columns: 1fr; } }
+.compare-card {
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+.compare-bad {
+  background: var(--bg-1);
+}
+.compare-good {
+  background: linear-gradient(180deg, rgba(255,107,53,0.06), rgba(255,107,53,0.02));
+  border-color: rgba(255,107,53,0.25);
+  position: relative;
+}
+.compare-good::before {
+  content: 'WITH THE BIBLE';
+  position: absolute;
+  top: -12px; right: 24px;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 12px;
+  background: var(--accent);
+  color: #0A0A0A;
+  border-radius: 999px;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+.compare-card h3 { margin-bottom: 24px; font-size: 20px; }
+.compare-list { list-style: none; }
+.compare-list li {
+  padding: 12px 0;
+  font-size: 15px;
+  color: var(--text-2);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.compare-list li:last-child { border-bottom: none; }
+.compare-list li::before {
+  flex-shrink: 0;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 1px;
+}
+.compare-bad .compare-list li::before {
+  content: '✕';
+  background: rgba(255,80,80,0.12);
+  color: #ff6464;
+}
+.compare-good .compare-list li::before {
+  content: '✓';
+  background: rgba(132,204,22,0.15);
+  color: var(--success);
+}
+
+/* === AUTHOR === */
+.author-card {
+  margin-top: 64px;
+  padding: 56px;
+  background: linear-gradient(135deg, var(--surface), var(--bg-1));
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 48px;
+  align-items: center;
+}
+@media (max-width: 720px) { .author-card { grid-template-columns: 1fr; padding: 40px 32px; gap: 32px; } }
+.author-avatar {
+  width: 200px; height: 200px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 72px;
+  color: var(--accent);
+  position: relative;
+  overflow: hidden;
+}
+.author-avatar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255,107,53,0.2), transparent 60%);
+}
+.author-name {
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.author-title {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent-warm);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.author-bio {
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* === FAQ === */
+.faq-list { margin-top: 56px; }
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 28px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+.faq-item summary:hover { color: var(--accent-warm); }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-icon {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  color: var(--text-2);
+  transition: transform 0.3s ease, background 0.2s ease;
+}
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+  background: var(--accent);
+  color: #0A0A0A;
+  border-color: var(--accent);
+}
+.faq-answer {
+  padding: 0 0 32px 0;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 720px;
+}
+
+/* === FINAL CTA === */
+.final-cta {
+  position: relative;
+  padding: 140px 0;
+  overflow: hidden;
+}
+.final-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,107,53,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(94,234,212,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+.final-cta-inner {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.final-cta h2 { max-width: 880px; margin: 0 auto 24px; }
+.final-cta p {
+  font-size: 19px;
+  color: var(--text-2);
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+.guarantee {
+  margin-top: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background: rgba(132,204,22,0.08);
+  border: 1px solid rgba(132,204,22,0.25);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--success);
+  letter-spacing: 0.05em;
+}
+.scarcity {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent-warm);
+  margin-top: 28px;
+  letter-spacing: 0.02em;
+}
+.scarcity strong { color: var(--accent); }
+
+/* === FOOTER === */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 56px 0 40px;
+  background: var(--bg-1);
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 13px;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+.footer-inner a:hover { color: var(--text-2); }
+
+/* === Reveal animation === */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-mark">~</div>
+      <span>claude.code.bible</span>
+    </div>
+    <div class="nav-links">
+      <a href="#inside">What's Inside</a>
+      <a href="#proof">Promise</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#buy" class="nav-cta">Get the Book →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="pill"><span class="pill-dot"></span>NEW RELEASE — 2026 EDITION</div>
+        <h1>Stop watching Claude Code. <em>Start</em> trusting it.</h1>
+        <p class="hero-sub">The definitive 312-page operator's manual for <strong>Claude Code</strong>, Anthropic's agentic terminal. Master the 47 production workflows that turn a chatty assistant into your most reliable engineer.</p>
+        <div class="cta-stack">
+          <a href="#buy" class="btn-primary">
+            Get Instant Access — $19
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#preview" class="btn-secondary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            Read sample chapter
+          </a>
+        </div>
+        <div class="trust-row">
+          <span class="trust-text">312 pages · 47 workflows · 8 chapters</span>
+          <span class="trust-text">EPUB · MOBI · PDF · Web</span>
+        </div>
+      </div>
+
+      <!-- HERO 3D BOOK -->
+      <div class="book-stage">
+        <div class="book-glow"></div>
+        <div class="particles">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="book">
+          <div class="book-face book-front">
+            <div class="book-cover-top">
+              <div class="book-cursor">$ claude --bible</div>
+              <div class="book-title">CLAUDE<br/>CODE<br/>BIBLE</div>
+              <div class="book-subtitle">Trust &amp; Automate</div>
+            </div>
+            <div class="book-cover-bottom">
+              <span class="book-author">First Edition</span>
+              <span class="book-edition">2026</span>
+            </div>
+            <div class="book-gloss"></div>
+          </div>
+          <div class="book-spine"><span>CLAUDE CODE BIBLE</span></div>
+          <div class="book-face book-back"></div>
+          <div class="book-pages"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- META BAND -->
+<div class="proof-bar">
+  <div class="container">
+    <div class="proof-inner">
+      <span class="proof-label">For operators of</span>
+      <div class="proof-logos">
+        <span>Claude Code CLI</span>
+        <span>Subagents</span>
+        <span>Hooks</span>
+        <span>MCP</span>
+        <span>Skills</span>
+        <span>CLAUDE.md</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="section-pad">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">The honest problem</span>
+      <h2>Claude Code is <em>powerful</em>.<br/>Most developers use 12% of it.</h2>
+      <p class="section-intro">You installed it. You wrote a few prompts. It worked sometimes, broke other times — and you went back to writing code by hand. Sound familiar?</p>
+    </div>
+
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="pain-num">PROBLEM 01</div>
+        <h3>You're babysitting the agent</h3>
+        <p>Every diff gets re-read. Every command gets second-guessed. You're not 10× faster — you're 1.2× slower with extra anxiety.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-num">PROBLEM 02</div>
+        <h3>Hooks &amp; MCP feel like dark magic</h3>
+        <p>You've heard of subagents, hooks, MCP servers, output styles — but the docs are scattered across blog posts and stale tweets.</p>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-num">PROBLEM 03</div>
+        <h3>Your CLAUDE.md is a graveyard</h3>
+        <p>Three lines. Two are outdated. Meanwhile the agent keeps making the same mistakes — and you keep correcting them by hand.</p>
+      </div>
+    </div>
+
+    <!-- Terminal showing transformation -->
+    <div class="terminal-wrap reveal">
+      <div class="terminal-bar">
+        <div class="terminal-dot dot-r"></div>
+        <div class="terminal-dot dot-y"></div>
+        <div class="terminal-dot dot-g"></div>
+        <div class="terminal-title">~/your-project — claude code</div>
+      </div>
+      <div class="terminal-body">
+<span class="t-comment"># Before the Bible:</span>
+<span class="t-prompt">$</span> claude
+<span class="t-prompt">&gt;</span> <span class="t-user">fix the auth bug, but be careful, and don't touch the tests, and...</span>
+<span class="t-comment">  ⏵ 14 tool calls, 3 wrong files edited, 1 broken commit ❌</span>
+
+<span class="t-comment"># After Chapter 7 — Trust Protocols:</span>
+<span class="t-prompt">$</span> claude --skill <span class="t-string">"surgical-fix"</span>
+<span class="t-prompt">&gt;</span> <span class="t-user">auth bug in session.ts:142</span>
+<span class="t-comment">  ⏵ reads context · runs typed tests · commits clean ✓</span>
+<span class="t-comment">  ⏵ <span class="t-success">3.2s · 1 file · all gates green</span></span>
+
+<span class="t-prompt">$</span> <span class="t-blink"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIFESTYLE / FORMAT -->
+<section class="section-pad" id="formats">
+  <div class="container">
+    <div class="lifestyle-grid">
+      <div class="lifestyle-copy reveal">
+        <span class="eyebrow">Read anywhere</span>
+        <h2>Built to <em>live</em> next to your terminal.</h2>
+        <p class="section-intro">EPUB, MOBI, and PDF — all included. Code samples are tested for fixed-width rendering on small screens. Searchable web edition for grep-style lookups while you build.</p>
+        <ul class="format-list">
+          <li><span class="fmt-tag">EPUB</span> for iPad, Kobo, Apple Books</li>
+          <li><span class="fmt-tag">MOBI</span> for Kindle (sideload or send-to-Kindle)</li>
+          <li><span class="fmt-tag">PDF</span> for desktop &amp; printing</li>
+          <li><span class="fmt-tag">WEB</span> searchable edition with code copy buttons</li>
+        </ul>
+      </div>
+      <div class="lifestyle-photo reveal">
+        <img src="images/kindle-lifestyle.png" alt="Claude Code Bible on a Kindle Paperwhite at a developer's desk" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<section class="stats-band">
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="stat-num">312</div>
+      <div class="stat-label">Pages of signal</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">47</div>
+      <div class="stat-label">Production workflows</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><em>10</em>×</div>
+      <div class="stat-label">Avg. shipping speed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">8<em>+</em></div>
+      <div class="stat-label">Chapters &amp; appendices</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU'LL LEARN -->
+<section class="section-pad" id="benefits">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">What you'll actually learn</span>
+      <h2>From <em>babysitting</em> to <em>delegating</em><br/>in eight chapters.</h2>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit reveal">
+        <div class="benefit-icon">01</div>
+        <h3>The Trust Hierarchy</h3>
+        <p>A 5-level framework for deciding what to auto-approve, what to gate, and what to never let the agent touch. Stop reading every diff. Start designing the guardrails.</p>
+        <div class="benefit-stat">→ Ch. 1–3 · 64 pages</div>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-icon">02</div>
+        <h3>CLAUDE.md That Compounds</h3>
+        <p>The exact structure top teams use to keep memory files alive. Slot patterns, decision logs, and the "diet" review that keeps your context lean.</p>
+        <div class="benefit-stat">→ Ch. 4 · 32 pages</div>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-icon">03</div>
+        <h3>Hooks, Skills &amp; Subagents</h3>
+        <p>Wire deterministic shell hooks into messy AI flows. Build one-shot subagents that protect your context. The 12 hooks every repo should ship with.</p>
+        <div class="benefit-stat">→ Ch. 5–6 · 84 pages</div>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-icon">04</div>
+        <h3>MCP Without the Pain</h3>
+        <p>Build, debug, and ship MCP servers that don't leak tools or burn context. The auth patterns, the schema discipline, the "boring MCP" rules.</p>
+        <div class="benefit-stat">→ Ch. 7 · 56 pages</div>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-icon">05</div>
+        <h3>The Automation Playbook</h3>
+        <p>47 copy-paste recipes: PR triage, migration runners, log triagers, design-to-code bots, on-call summarizers, doc reviewers, security gates.</p>
+        <div class="benefit-stat">→ Ch. 8 · 76 pages</div>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-icon">06</div>
+        <h3>Cost &amp; Context Discipline</h3>
+        <p>Cache hit rates above 90%. Token budgets that don't surprise. The compaction patterns that keep long-running agents from drifting.</p>
+        <div class="benefit-stat">→ Appendix A · 24 pages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="section-pad-sm">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">The Shift</span>
+      <h2>Two engineers. Same Claude. <em>Different outcomes.</em></h2>
+    </div>
+    <div class="compare">
+      <div class="compare-card compare-bad reveal">
+        <h3>The Default Operator</h3>
+        <ul class="compare-list">
+          <li>Reads every diff line-by-line before approving</li>
+          <li>Re-pastes context every session because memory drifted</li>
+          <li>Approves bash one-by-one, all day, every day</li>
+          <li>Treats hooks &amp; MCP as "advanced — maybe later"</li>
+          <li>Token bills creep monthly because cache is cold</li>
+          <li>Still types most of the boilerplate by hand</li>
+        </ul>
+      </div>
+      <div class="compare-card compare-good reveal">
+        <h3>The Trained Operator</h3>
+        <ul class="compare-list">
+          <li>Reviews structured PRs from autonomous subagents</li>
+          <li>CLAUDE.md compounds: every fix becomes a permanent rule</li>
+          <li>Allowlists do the gating — keystrokes go to thinking</li>
+          <li>Hooks enforce; MCP serves; skills compose</li>
+          <li>Caches stay warm; long sessions stay cheap</li>
+          <li>Ships features in the time PRs used to take to draft</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTERS -->
+<section class="section-pad" id="inside">
+  <div class="container">
+    <div class="reveal chapters-intro">
+      <div>
+        <span class="eyebrow">Inside the Bible</span>
+        <h2>Eight chapters. <em>One outcome:</em><br/>an agent you can step away from.</h2>
+      </div>
+      <div class="chapter-photo">
+        <img src="images/open-book.png" alt="Open book showing Chapter 03 — Automate With Agents" />
+      </div>
+    </div>
+
+    <div class="chapter-wrap">
+      <div class="chapter reveal">
+        <div class="chapter-num">01</div>
+        <div class="chapter-content">
+          <h4>The Operator Mindset</h4>
+          <p>Why "prompting" is the wrong metaphor — and what to think about instead.</p>
+        </div>
+      </div>
+      <div class="chapter reveal">
+        <div class="chapter-num">02</div>
+        <div class="chapter-content">
+          <h4>The Trust Hierarchy</h4>
+          <p>Five levels of agent autonomy, mapped to five levels of guardrail rigor.</p>
+        </div>
+      </div>
+      <div class="chapter reveal">
+        <div class="chapter-num">03</div>
+        <div class="chapter-content">
+          <h4>Permissions &amp; Allowlists</h4>
+          <p>Settings.json deep-dive. The patterns that eliminate 90% of prompts.</p>
+        </div>
+      </div>
+      <div class="chapter reveal">
+        <div class="chapter-num">04</div>
+        <div class="chapter-content">
+          <h4>CLAUDE.md as a Living Doc</h4>
+          <p>Structure, slots, diet reviews, and the auto-memory pattern.</p>
+        </div>
+      </div>
+      <div class="chapter reveal">
+        <div class="chapter-num">05</div>
+        <div class="chapter-content">
+          <h4>Hooks: Deterministic Glue</h4>
+          <p>Pre-tool, post-tool, on-stop. 12 hooks that belong in every repo.</p>
+        </div>
+      </div>
+      <div class="chapter reveal">
+        <div class="chapter-num">06</div>
+        <div class="chapter-content">
+          <h4>Subagents &amp; Skills</h4>
+          <p>Composable workers that don't pollute context. The "one job per agent" rule.</p>
+        </div>
+      </div>
+      <div class="chapter reveal">
+        <div class="chapter-num">07</div>
+        <div class="chapter-content">
+          <h4>MCP, Honestly</h4>
+          <p>When to use it, when to skip it. Build, ship, version, debug.</p>
+        </div>
+      </div>
+      <div class="chapter reveal">
+        <div class="chapter-num">08</div>
+        <div class="chapter-content">
+          <h4>47 Production Workflows</h4>
+          <p>The recipe book. Copy, adapt, ship — from PR triage to on-call response.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE BAND -->
+<section class="section-pad-sm" id="proof">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">The Bible's promise</span>
+      <h2>What you walk away with<br/>after the last chapter.</h2>
+    </div>
+
+    <div class="promise-grid">
+      <div class="promise reveal">
+        <div class="promise-num">→</div>
+        <p>A <strong>permission system</strong> that lets the agent move fast without ever touching the things it shouldn't.</p>
+      </div>
+      <div class="promise reveal">
+        <div class="promise-num">→</div>
+        <p>A <strong>living CLAUDE.md</strong> that compounds with every fix instead of decaying.</p>
+      </div>
+      <div class="promise reveal">
+        <div class="promise-num">→</div>
+        <p>A <strong>hook + skill library</strong> you can lift straight into your own repo on day one.</p>
+      </div>
+      <div class="promise reveal">
+        <div class="promise-num">→</div>
+        <p>An <strong>MCP playbook</strong> that doesn't drown your context in tool sprawl.</p>
+      </div>
+      <div class="promise reveal">
+        <div class="promise-num">→</div>
+        <p>A <strong>recipe set</strong> of 47 workflows for the moments your real job actually demands.</p>
+      </div>
+      <div class="promise reveal">
+        <div class="promise-num">→</div>
+        <p>A <strong>cost discipline</strong> that keeps long-running agents from burning tokens or drifting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="section-pad" id="philosophy">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">The philosophy</span>
+      <h2>Written by an operator,<br/><em>not a hype writer.</em></h2>
+    </div>
+    <div class="author-card reveal">
+      <div class="author-avatar">~$</div>
+      <div>
+        <h3 class="author-name">An independent operator's manual</h3>
+        <div class="author-title">Written from production, not the demo stage</div>
+        <p class="author-bio">Every chapter in the Bible is grounded in a real failure mode — the kind that surfaces when Claude Code is wired into actual repositories, with real teammates, real incident rotations, and real money on the line. Nothing in this book "demos well on Twitter" but breaks at scale. The patterns here are the ones that have already survived contact with messy codebases. The mistakes have already been made — so you don't have to make them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-pad" id="faq">
+  <div class="container-narrow">
+    <div class="reveal">
+      <span class="eyebrow">Honest answers</span>
+      <h2>Questions, asked &amp; answered.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal">
+        <summary>Is this just a re-skin of the official docs? <span class="faq-icon">+</span></summary>
+        <div class="faq-answer">No. The official docs explain <em>what</em> exists. This book explains <em>when to use it, why it breaks, and how to compose the pieces</em>. Every chapter is grounded in a real production failure mode I or a colleague has hit — and the pattern that fixed it.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>I'm new to Claude Code. Is this too advanced? <span class="faq-icon">+</span></summary>
+        <div class="faq-answer">Chapter 1 assumes you've installed it and run a few prompts. From there it builds. Beginners report it's the fastest way to skip the "scattered blog posts" phase. If you're a senior engineer, you can skim Ch. 1–2 and dive into Hooks, MCP, and the 47 workflows.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Does this work for teams, or just solo developers? <span class="faq-icon">+</span></summary>
+        <div class="faq-answer">Both. The patterns scale: shared CLAUDE.md governance, team-wide hook libraries, MCP server deployment, and a chapter on rolling Claude Code out to a 30-person org without it becoming a free-for-all.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>What format? Will it work on Kindle? <span class="faq-icon">+</span></summary>
+        <div class="faq-answer">EPUB, MOBI (Kindle-ready), and PDF — all included. Code snippets are tested for fixed-width rendering on small screens. You also get a searchable web edition.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Will it go out of date? <span class="faq-icon">+</span></summary>
+        <div class="faq-answer">Every purchase includes free updates for 12 months. Whenever Anthropic ships a meaningful change (new hook type, MCP spec bump, output-style overhaul), you get the revised chapter in your inbox.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary>What if it doesn't help me? <span class="faq-icon">+</span></summary>
+        <div class="faq-answer">60-day, no-questions-asked refund. Reply to your receipt. You keep the files. The risk is mine, not yours.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- BEAUTY SHOT -->
+<section class="beauty-shot reveal">
+  <img src="images/book-stack.png" alt="A stack of Claude Code Bible hardcover books on black marble" />
+  <div class="beauty-overlay">
+    <span class="eyebrow">Limited first edition</span>
+    <h2>One book. <em>Three editions.</em><br/>Yours, instantly.</h2>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="buy">
+  <div class="container-narrow">
+    <div class="final-cta-inner reveal">
+      <span class="eyebrow">Trust. Then automate.</span>
+      <h2>Your agent is waiting for an<br/><em>operator</em> who knows the rules.</h2>
+      <p>312 pages. 47 workflows. 12 months of updates. One operator's manual that turns Claude Code from a curiosity into your most reliable engineer.</p>
+      <a href="#" class="btn-primary" style="font-size:18px; padding: 22px 36px;">
+        Get the Bible — $19 (instant download)
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <div class="scarcity">
+        <strong>Launch pricing</strong> · regular price $39 after 30 days · 12-month updates included
+      </div>
+      <div class="guarantee">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        60-day money-back guarantee — no questions asked
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>© 2026 Claude Code Bible · An independent publication. Not affiliated with Anthropic.</div>
+      <div style="display:flex; gap:24px;">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Refunds</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
